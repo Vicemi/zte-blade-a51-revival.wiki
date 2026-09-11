@@ -1,0 +1,15 @@
+### ZTE Blade A51 — Wiki
+
+- [Inicio](Home)
+- [1 · La historia](1-La-Historia)
+- [2 · El dispositivo](2-El-Dispositivo)
+- [3 · Herramientas y entorno](3-Herramientas-y-Entorno)
+- [4 · Desbloqueo del bootloader](4-Desbloqueo-del-Bootloader)
+- [5 · Respaldo completo](5-Respaldo-Completo)
+- [★ Hallazgos clave](Hallazgos-Clave)
+- [6 · La clave — Firma AVB](6-La-Clave-Firma-AVB)
+- [7 · Root con Magisk](7-Root-con-Magisk)
+- [8 · Instalar un GSI](8-Instalar-un-GSI)
+- [9 · Errores y topes](9-Errores-y-Topes)
+- [10 · Aprendizajes](10-Aprendizajes)
+- [11 · Créditos](11-Creditos)
