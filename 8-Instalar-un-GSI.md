@@ -35,12 +35,18 @@ doesn't hang waiting for them:
 
 ## Full recipe (LineageOS 20 with GApps)
 
+> **Use YOUR active slot.** The `_b` in my first version of this guide was *my* slot. Deleting `product`/`system_ext` of the **inactive** slot frees nothing: the GSI is written to `system` of the **active** slot, so that's where room is needed. If you see `Resizing 'system_a' FAILED (Not enough space...)` your slot is `a` — the commands below pick it up automatically in `$SLOT` (on Windows `cmd`, replace `$SLOT` by `a` or `b` by hand). Check it with `fastboot getvar current-slot`.
+
 All in **fastbootd** (`adb reboot fastboot`, or recovery → "Enter fastboot"):
 
 ```bash
+# 0. detect your ACTIVE slot (a or b): every product/system_ext command uses it
+SLOT=$(fastboot getvar current-slot 2>&1 | sed -n 's/^current-slot: *//p' | head -1)
+echo "active slot: $SLOT"
+
 # 1. make room
-fastboot delete-logical-partition product_b
-fastboot delete-logical-partition system_ext_b
+fastboot delete-logical-partition product_$SLOT
+fastboot delete-logical-partition system_ext_$SLOT
 
 # 2. flash the GSI to system (fastbootd resizes automatically)
 fastboot flash system lineage-20-a64-gapps.img
@@ -59,10 +65,10 @@ fastboot flash vbmeta_a vbmeta_a.img
 fastboot flash vbmeta_b vbmeta_b.img
 
 # 4. recreate empty product and system_ext (for the fstab)
-fastboot create-logical-partition product_b 16777216
-fastboot flash product_b product_empty.img          # empty 16 MB ext4
-fastboot create-logical-partition system_ext_b 16777216
-fastboot flash system_ext_b product_empty.img
+fastboot create-logical-partition product_$SLOT 16777216
+fastboot flash product_$SLOT product_empty.img          # empty 16 MB ext4
+fastboot create-logical-partition system_ext_$SLOT 16777216
+fastboot flash system_ext_$SLOT product_empty.img
 
 # 5. clean data
 fastboot erase metadata
@@ -150,12 +156,18 @@ cuelgue esperándolas:
 
 ## Receta completa (LineageOS 20 con GApps)
 
+> **Usa TU slot activo.** El `_b` de la primera versión de esta guía era *mi* slot. Borrar `product`/`system_ext` del slot **inactivo** no libera nada: el GSI se escribe en `system` del slot **activo**, ahí es donde hace falta sitio. Si ves `Resizing 'system_a' FAILED (Not enough space...)` tu slot es `a` — los comandos de abajo lo recogen solos en `$SLOT` (en `cmd` de Windows, cambia `$SLOT` por `a` o `b` a mano). Compruébalo con `fastboot getvar current-slot`.
+
 Todo en **fastbootd** (`adb reboot fastboot`, o recovery → "Enter fastboot"):
 
 ```bash
+# 0. detecta tu slot ACTIVO (a o b): todos los comandos de product/system_ext lo usan
+SLOT=$(fastboot getvar current-slot 2>&1 | sed -n 's/^current-slot: *//p' | head -1)
+echo "slot activo: $SLOT"
+
 # 1. hacer sitio
-fastboot delete-logical-partition product_b
-fastboot delete-logical-partition system_ext_b
+fastboot delete-logical-partition product_$SLOT
+fastboot delete-logical-partition system_ext_$SLOT
 
 # 2. flashear el GSI en system (fastbootd redimensiona solo)
 fastboot flash system lineage-20-a64-gapps.img
@@ -174,10 +186,10 @@ fastboot flash vbmeta_a vbmeta_a.img
 fastboot flash vbmeta_b vbmeta_b.img
 
 # 4. recrear product y system_ext vacios (para el fstab)
-fastboot create-logical-partition product_b 16777216
-fastboot flash product_b product_empty.img          # ext4 vacio de 16 MB
-fastboot create-logical-partition system_ext_b 16777216
-fastboot flash system_ext_b product_empty.img
+fastboot create-logical-partition product_$SLOT 16777216
+fastboot flash product_$SLOT product_empty.img          # ext4 vacio de 16 MB
+fastboot create-logical-partition system_ext_$SLOT 16777216
+fastboot flash system_ext_$SLOT product_empty.img
 
 # 5. datos limpios
 fastboot erase metadata

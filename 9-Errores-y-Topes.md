@@ -39,7 +39,7 @@ Not confusing them saves hours.
 | Roadblock | Detail | Way out |
 |---|---|---|
 | **Bootloader fastboot hangs the USB with `vbmeta`** | The serial becomes `????????????`, everything gives `Write to device failed (no link)`. | Use **fastbootd** for vbmeta, not the bootloader fastboot. |
-| **`Not enough space to resize partition`** | The GSI doesn't fit in `super` with factory `product`/`system_ext`. | Delete those logical partitions and recreate them empty ([section 8](8-Instalar-un-GSI)). |
+| **`Not enough space to resize partition`** | The GSI doesn't fit in `super` with factory `product`/`system_ext`. **Also happens if you deleted those of the wrong slot**: the error names the slot (`Resizing 'system_a'` = your active slot is `a`). | Delete `product_<slot>`/`system_ext_<slot>` of the **ACTIVE** slot (`fastboot getvar current-slot`) and recreate them empty ([section 8](8-Instalar-un-GSI)). |
 | **spd_dump: `unexpected response (0xffffffff)` / `written: 0xf8000`** | Boot ROM `vbmeta` write unstable; rejects the last block. | Retry; or better use fastbootd. With stable USB, it writes full (`0x100000`). |
 | **`The unit size is wrong!`** in spd_dump | Geometry warning; sometimes the write goes in anyway, sometimes not. | Verify with `ro.boot.vbmeta.digest` whether it actually changed. |
 | **Resetting the USB driver from Windows makes it worse** | `Disable/Enable-PnpDevice` leaves the device un-enumerated; the USB gadget doesn't come back on its own. | Don't do it. Power off ~20 s and reconnect. |
@@ -130,7 +130,7 @@ No confundirlos ahorra horas.
 | Tope | Detalle | Salida |
 |---|---|---|
 | **El fastboot del bootloader cuelga el USB con `vbmeta`** | El serie pasa a `????????????`, todo da `Write to device failed (no link)`. | Usar **fastbootd** para vbmeta, no el fastboot del bootloader. |
-| **`Not enough space to resize partition`** | El GSI no cabe en `super` con `product`/`system_ext` de fábrica. | Borrar esas particiones lógicas y recrearlas vacías ([sección 8](8-Instalar-un-GSI)). |
+| **`Not enough space to resize partition`** | El GSI no cabe en `super` con `product`/`system_ext` de fábrica. **También pasa si borraste las del slot equivocado**: el error nombra el slot (`Resizing 'system_a'` = tu slot activo es `a`). | Borrar `product_<slot>`/`system_ext_<slot>` del slot **ACTIVO** (`fastboot getvar current-slot`) y recrearlas vacías ([sección 8](8-Instalar-un-GSI)). |
 | **spd_dump: `unexpected response (0xffffffff)` / `written: 0xf8000`** | Escritura de `vbmeta` por boot ROM inestable; rechaza el último bloque. | Reintentar; o mejor usar fastbootd. Con USB estable, escribe completo (`0x100000`). |
 | **`The unit size is wrong!`** en spd_dump | Aviso de geometría; a veces la escritura entra igual, a veces no. | Verificar con `ro.boot.vbmeta.digest` si de verdad cambió. |
 | **Reiniciar el driver USB desde Windows lo empeora** | `Disable/Enable-PnpDevice` deja el equipo sin enumerar; el gadget USB no vuelve solo. | No hacerlo. Apagar con Power ~20 s y reconectar. |
